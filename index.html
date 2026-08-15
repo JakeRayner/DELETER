@@ -7,8 +7,9 @@
 <meta name="description" content="Listen to Pitchfork by Deleter.">
 
 <!-- ============================================================
-     UPLOAD ALL THREE FILES TO GITHUB, SAME FOLDER:
+     UPLOAD ALL FOUR FILES TO GITHUB, SAME FOLDER:
        index.html  +  pitchfork.jpg  +  bg.jpg
+       +  montserrat-600-latin.woff2   (title font, self-hosted)
 
      Pixel ID   : 1723097195608746
      Track link : https://open.spotify.com/track/46uOkpS2ImlvpJwQE9MRGg
@@ -25,6 +26,7 @@
 -->
 
 <link rel="preload" as="image" href="pitchfork.jpg">
+<link rel="preload" as="font" type="font/woff2" href="montserrat-600-latin.woff2" crossorigin>
 
 <!-- Meta Pixel -->
 <script>
@@ -45,9 +47,18 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
 /><!-- REDIRECT PAUSED: <meta http-equiv="refresh" content="1;url=https://open.spotify.com/track/46uOkpS2ImlvpJwQE9MRGg"> --></noscript>
 
 <style>
+  /* self-hosted so the title still renders if Google's CDN is blocked */
+  @font-face{
+    font-family:"Montserrat";
+    src:url("montserrat-600-latin.woff2") format("woff2");
+    font-weight:600;
+    font-style:normal;
+    font-display:swap;
+  }
   :root{
     --paper:#eef2f1;
     --quiet:rgba(238,242,241,.55);
+    --display:"Montserrat","Helvetica Neue",Helvetica,Arial,sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -107,9 +118,10 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
 
   .title{
     margin-top:1.6rem;
+    font-family:var(--display);
     font-size:1.6rem;
     font-weight:600;
-    letter-spacing:.01em;
+    letter-spacing:-.015em;
     text-align:center;
     text-shadow:0 1px 12px rgba(0,0,0,.45);
   }
@@ -118,7 +130,7 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
     flex:none;
     padding-top:2rem;
     font-size:.74rem;
-    letter-spacing:.1em;
+    letter-spacing:.03em;
     color:var(--quiet);
     text-decoration:none;
   }
