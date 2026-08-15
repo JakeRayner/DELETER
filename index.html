@@ -198,13 +198,31 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
   </div>
 
 <script>
-  var DEST = 'https://open.spotify.com/track/46uOkpS2ImlvpJwQE9MRGg';
+  var TRACK = '46uOkpS2ImlvpJwQE9MRGg';
+  var WEB   = 'https://open.spotify.com/track/' + TRACK;
+  var APP   = 'spotify:track:' + TRACK;
+
+  // iOS only honours a universal link (open.spotify.com) when the visitor
+  // actually taps it. Script-driven navigation is ignored, so redirecting
+  // to WEB always dumped people in the browser player instead of the app.
+  // The spotify: scheme does hand off from script — and if the app isn't
+  // installed nothing happens, so a timer sends them to WEB instead.
+  function handoff(){
+    var toWeb = setTimeout(function(){ window.location.replace(WEB); }, 1500);
+    function cancel(){ clearTimeout(toWeb); }
+    // the app taking over hides this page — that means the handoff worked
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) cancel();
+    });
+    window.addEventListener('pagehide', cancel);
+    window.addEventListener('blur', cancel);
+    window.location.href = APP;
+  }
+
   // ~700ms lets the pixel fire and the sleeve paint before handoff.
-  // replace() rather than href so Spotify's back button doesn't bounce
-  // the visitor into this page and straight back out again.
   // To pause for a design review, comment the next line out and re-comment
   // the <meta http-equiv="refresh"> inside the <noscript> block above.
-  setTimeout(function(){ window.location.replace(DEST); }, 700);
+  setTimeout(handoff, 700);
 </script>
 </body>
 </html>
