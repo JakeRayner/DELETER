@@ -105,19 +105,46 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
     justify-content:center;
     width:100%;
   }
+  /* the sleeve is the Spotify link — it's the fallback if the redirect never fires */
   .sleeve{
+    position:relative;
+    display:block;
     width:min(76vw,300px);
     border-radius:4px;
     overflow:hidden;
     box-shadow:0 22px 50px rgba(0,0,0,.55),0 2px 10px rgba(0,0,0,.4);
     animation:rise .5s cubic-bezier(.2,.7,.3,1) both;
+    -webkit-tap-highlight-color:transparent;
   }
   .sleeve img{width:100%;height:auto;display:block}
   @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){.sleeve{animation:none}}
+
+  .play{
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+    transition:transform .18s cubic-bezier(.2,.7,.3,1);
+  }
+  .play svg{
+    width:23%;
+    height:auto;
+    display:block;
+    filter:drop-shadow(0 2px 14px rgba(0,0,0,.55));
+  }
+  .sleeve:hover .play,
+  .sleeve:focus-visible .play{transform:scale(1.08)}
+  .sleeve:active .play{transform:scale(.96)}
+  .sleeve:focus-visible{outline:2px solid var(--paper);outline-offset:5px}
+
+  @media (prefers-reduced-motion:reduce){
+    .sleeve{animation:none}
+    .play{transition:none}
+    .sleeve:hover .play,.sleeve:focus-visible .play,.sleeve:active .play{transform:none}
+  }
 
   .title{
-    margin-top:1.6rem;
+    margin-top:1.5rem;
     font-family:var(--display);
     font-size:1.6rem;
     font-weight:600;
@@ -125,19 +152,16 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
     text-align:center;
     text-shadow:0 1px 12px rgba(0,0,0,.45);
   }
-
-  .fallback{
-    flex:none;
-    padding-top:2rem;
-    font-size:.74rem;
-    letter-spacing:.03em;
+  .artist{
+    margin-top:.35rem;
+    font-family:var(--display);
+    font-size:.95rem;
+    font-weight:600;
+    letter-spacing:-.005em;
+    text-align:center;
     color:var(--quiet);
-    text-decoration:none;
+    text-shadow:0 1px 10px rgba(0,0,0,.4);
   }
-  .fallback span{border-bottom:1px solid rgba(238,242,241,.28);padding-bottom:.28rem}
-  .fallback:hover{color:var(--paper)}
-  .fallback:hover span{border-bottom-color:var(--paper)}
-  .fallback:focus-visible{outline:2px solid var(--paper);outline-offset:5px;border-radius:2px}
 </style>
 </head>
 <body>
@@ -154,13 +178,18 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
 </svg>  </div>
 
   <div class="stack">
-    <div class="sleeve">
+    <a class="sleeve" href="https://open.spotify.com/track/46uOkpS2ImlvpJwQE9MRGg"
+       aria-label="Play Pitchfork by Deleter on Spotify">
       <img src="pitchfork.jpg" alt="Pitchfork single artwork" width="700" height="700">
-    </div>
+      <span class="play">
+        <svg viewBox="0 0 60 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <path d="M6 5 L55 34 L6 63 Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </a>
     <p class="title">Pitchfork</p>
+    <p class="artist">Deleter</p>
   </div>
-
-  <a class="fallback" href="https://open.spotify.com/track/46uOkpS2ImlvpJwQE9MRGg"><span>Open in Spotify</span></a>
 
 <script>
   var DEST = 'https://open.spotify.com/track/46uOkpS2ImlvpJwQE9MRGg';
