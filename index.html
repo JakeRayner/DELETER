@@ -14,10 +14,15 @@
      Pixel ID   : 1723097195608746
      Track link : https://open.spotify.com/track/46uOkpS2ImlvpJwQE9MRGg
 
-     REDIRECT IS PAUSED for design review.
-     Search "REDIRECT PAUSED" (2 places) and uncomment both to go live.
+     REDIRECT IS LIVE. Visitors land, the pixel fires, and after ~700ms
+     they are sent to the track. Tapping the artwork is the manual path
+     and the fallback if the redirect ever fails.
+     To pause it again for a design review, see the two notes marked
+     REDIRECT in the <noscript> block and in the script at the bottom.
 
      Next single: copy this file, swap artwork, title and track link.
+     The track URL appears in THREE live places — the <noscript> refresh,
+     the <a class="sleeve"> href, and the DEST var. Update all three.
      ============================================================ -->
 
 <!-- Meta domain verification tag goes here after verifying in
@@ -44,7 +49,7 @@ fbq('track', 'ViewContent', {content_name: 'Pitchfork', content_category: 'singl
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
-/><!-- REDIRECT PAUSED: <meta http-equiv="refresh" content="1;url=https://open.spotify.com/track/46uOkpS2ImlvpJwQE9MRGg"> --></noscript>
+/><meta http-equiv="refresh" content="1;url=https://open.spotify.com/track/46uOkpS2ImlvpJwQE9MRGg"></noscript>
 
 <style>
   /* IBM Plex Sans — same face Linkfire smart links use.
@@ -194,9 +199,12 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
 
 <script>
   var DEST = 'https://open.spotify.com/track/46uOkpS2ImlvpJwQE9MRGg';
-  // ~700ms lets the pixel fire and the sleeve paint before handoff
-  // REDIRECT PAUSED FOR DESIGN REVIEW — uncomment the line below to go live
-  // setTimeout(function(){ window.location.replace(DEST); }, 700);
+  // ~700ms lets the pixel fire and the sleeve paint before handoff.
+  // replace() rather than href so Spotify's back button doesn't bounce
+  // the visitor into this page and straight back out again.
+  // To pause for a design review, comment the next line out and re-comment
+  // the <meta http-equiv="refresh"> inside the <noscript> block above.
+  setTimeout(function(){ window.location.replace(DEST); }, 700);
 </script>
 </body>
 </html>
