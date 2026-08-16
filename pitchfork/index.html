@@ -6,14 +6,14 @@
 <!-- tints Safari's status bar and toolbar. Must stay identical to --edge
      below, which the page fades to at top and bottom, or a seam appears. -->
 <meta name="theme-color" content="#0a2632">
-<title>DELETER — Pitchfork</title>
+<title>DELETER - Pitchfork</title>
 <meta name="description" content="Listen to Pitchfork by Deleter.">
 
 <!-- ============================================================
      LIVE AT: https://deleter.band/pitchfork/
 
      This folder holds ALL EIGHT files for the single and is fully
-     self-contained — nothing here points outside it, so a new release
+     self-contained, nothing here points outside it, so a new release
      is: duplicate this folder under a new name, swap the assets and
      the links below, and it is live at deleter.band/<that-name>/.
        index.html  +  pitchfork.jpg  +  bg.jpg
@@ -21,12 +21,12 @@
        +  icon-spotify.png  icon-apple.png
           icon-amazon.png   icon-youtube.png   (official app icons)
 
-     Do NOT move CNAME in here — it must stay at the repo root or the
+     Do NOT move CNAME in here. It must stay at the repo root or the
      custom domain stops working.
 
      Pixel ID : 1723097195608746
 
-     Service links (Linkfire-style chooser — every link is a plain <a>
+     Service links (Linkfire-style chooser; every link is a plain <a>
      because only a REAL TAP makes iOS/Android open the app; any
      auto-redirect steals the tap and strands people in the browser,
      so there is deliberately no redirect anywhere on this page):
@@ -36,7 +36,7 @@
        YouTube Music https://music.youtube.com/watch?v=YiUJhKMNBVM
 
      Next single: copy this file, swap artwork, title and the FIVE
-     hrefs — the <a class="sleeve"> (artwork play button, Spotify)
+     hrefs: the <a class="sleeve"> (artwork play button, Spotify)
      plus the four .service rows.
      ============================================================ -->
 
@@ -67,7 +67,7 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
 /></noscript>
 
 <style>
-  /* IBM Plex Sans — same face Linkfire smart links use.
+  /* IBM Plex Sans, the same face Linkfire smart links use.
      Self-hosted so the title still renders if Google's CDN is blocked. */
   @font-face{
     font-family:"IBM Plex Sans";
@@ -101,7 +101,7 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
     background:var(--edge);
     -webkit-font-smoothing:antialiased;
   }
-  /* Backdrop layers are pinned to 100svh — the viewport WITH the browser
+  /* Backdrop layers are pinned to 100svh, the viewport WITH the browser
      toolbars showing. Sized to the default (large) viewport instead, the
      gradient's closing --edge stop falls below the toolbar and the raw
      bg.jpg shows through as a bright line along the bottom. Anything
@@ -157,7 +157,7 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
     width:100%;
     max-width:380px;
   }
-  /* the sleeve is the Spotify link — it's the fallback if the redirect never fires */
+  /* the sleeve is the Spotify link; a real tap is what opens the app */
   .sleeve{
     position:relative;
     display:block;
@@ -169,7 +169,7 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
          calc() - on short screens it yields to everything below it
                   (wordmark, title, artist, card, both 24px pads = 400px)
                   so the bottom padding survives instead of being squeezed
-                  out. Measured, not guessed — re-check if rows change. */
+                  out. Measured, not guessed, so re-check if rows change. */
     width:min(100%,300px,34svh,calc(100svh - 400px));
     border-radius:4px;
     overflow:hidden;
