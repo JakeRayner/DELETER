@@ -176,11 +176,12 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
   /* Linkfire-style service chooser. Plain <a> rows on purpose:
      only a real tap makes iOS/Android hand off to the app. */
   .services{
-    width:min(84vw,330px);
-    margin-top:1.5rem;
+    /* sized to Linkfire's mobile card; same width kept on desktop */
+    width:min(92vw,360px);
+    margin-top:1.6rem;
     background:rgba(4,20,32,.55);
     border:1px solid rgba(238,242,241,.14);
-    border-radius:12px;
+    border-radius:14px;
     backdrop-filter:blur(8px);
     -webkit-backdrop-filter:blur(8px);
     overflow:hidden;
@@ -188,18 +189,18 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
   .service{
     display:flex;
     align-items:center;
-    gap:.75rem;
-    padding:.72rem .85rem;
+    gap:.85rem;
+    padding:.95rem 1rem;
     text-decoration:none;
     color:var(--paper);
     -webkit-tap-highlight-color:transparent;
   }
   .service+.service{border-top:1px solid rgba(238,242,241,.1)}
-  .service .logo{width:26px;height:26px;flex:none;display:block;border-radius:6px}
+  .service .logo{width:38px;height:38px;flex:none;display:block;border-radius:8px}
   .service .name{
     font-family:var(--display);
     font-weight:600;
-    font-size:.88rem;
+    font-size:1.05rem;
     letter-spacing:-.005em;
     flex:1;
     text-align:left;
@@ -207,11 +208,11 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
   .service .go{
     font-family:var(--display);
     font-weight:600;
-    font-size:.72rem;
+    font-size:.85rem;
     letter-spacing:.02em;
-    padding:.42rem 1rem;
+    padding:.55rem 1.15rem;
     background:rgba(238,242,241,.16);
-    border-radius:5px;
+    border-radius:8px;
     transition:background .15s,color .15s;
   }
   .service:hover .go,.service:focus-visible .go{
