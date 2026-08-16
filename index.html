@@ -153,9 +153,15 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
   .sleeve{
     position:relative;
     display:block;
-    /* the svh term is what shrinks the artwork on short screens so it
-       keeps clear of the wordmark instead of crowding it */
-    width:min(100%,300px,34svh);
+    /* The artwork is the only element allowed to give up space, so it
+       carries every shrink rule:
+         100%   - never wider than the column
+         300px  - full size cap
+         34svh  - keeps it clear of the wordmark on mid-height screens
+         calc() - on short screens it yields to everything below it
+                  (title, artist, card, both 24px pads ~= 396px) so the
+                  bottom padding survives instead of being squeezed out */
+    width:min(100%,300px,34svh,calc(100svh - 396px));
     border-radius:4px;
     overflow:hidden;
     box-shadow:0 22px 50px rgba(0,0,0,.55),0 2px 10px rgba(0,0,0,.4);
