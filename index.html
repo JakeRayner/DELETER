@@ -84,25 +84,31 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
     display:flex;
     flex-direction:column;
     align-items:center;
-    padding:2.4rem 1.5rem 2rem;
+    padding:clamp(1rem,3.5svh,2.4rem) 1.1rem clamp(.9rem,3svh,2rem);
     position:relative;
     isolation:isolate;
     background:var(--edge);
     -webkit-font-smoothing:antialiased;
   }
-  /* backdrop derived from the sleeve itself */
+  /* Backdrop layers are pinned to 100svh — the viewport WITH the browser
+     toolbars showing. Sized to the default (large) viewport instead, the
+     gradient's closing --edge stop falls below the toolbar and the raw
+     bg.jpg shows through as a bright line along the bottom. Anything
+     revealed when the toolbars hide is plain --edge, so it stays seamless.
+     For the same reason bg.jpg must not be scaled past these bounds. */
   body::before{
     content:"";
     position:fixed;
-    inset:0;
+    top:0;left:0;right:0;
+    height:100svh;
     z-index:-2;
     background:url("bg.jpg") center/cover no-repeat;
-    transform:scale(1.15);
   }
   body::after{
     content:"";
     position:fixed;
-    inset:0;
+    top:0;left:0;right:0;
+    height:100svh;
     z-index:-1;
     background:
       /* top and bottom settle to exactly --edge so Safari's status bar and
@@ -116,9 +122,17 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
       linear-gradient(180deg, rgba(3,26,42,.5) 0%, rgba(2,17,28,.72) 100%);
   }
 
-  .mark{width:104px;opacity:.9;color:var(--paper);flex:none}
+  .mark{
+    width:clamp(80px,22vw,104px);
+    opacity:.9;
+    color:var(--paper);
+    flex:none;
+    margin-bottom:clamp(.6rem,2.4svh,1.5rem);
+  }
   .mark svg{width:100%;height:auto;display:block}
 
+  /* One column width shared by the artwork and the service card, so the
+     card always runs out to the page margins on any screen. */
   .stack{
     flex:1;
     display:flex;
@@ -126,12 +140,15 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
     align-items:center;
     justify-content:center;
     width:100%;
+    max-width:380px;
   }
   /* the sleeve is the Spotify link — it's the fallback if the redirect never fires */
   .sleeve{
     position:relative;
     display:block;
-    width:min(76vw,300px);
+    /* the svh term is what shrinks the artwork on short screens so it
+       keeps clear of the wordmark instead of crowding it */
+    width:min(100%,300px,34svh);
     border-radius:4px;
     overflow:hidden;
     box-shadow:0 22px 50px rgba(0,0,0,.55),0 2px 10px rgba(0,0,0,.4);
@@ -166,18 +183,18 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
   }
 
   .title{
-    margin-top:1.5rem;
+    margin-top:clamp(.7rem,2.4svh,1.5rem);
     font-family:var(--display);
-    font-size:1.6rem;
+    font-size:clamp(1.3rem,5vw,1.6rem);
     font-weight:600;
     letter-spacing:-.015em;
     text-align:center;
     text-shadow:0 1px 12px rgba(0,0,0,.45);
   }
   .artist{
-    margin-top:.35rem;
+    margin-top:.3rem;
     font-family:var(--display);
-    font-size:.95rem;
+    font-size:clamp(.85rem,3.4vw,.95rem);
     font-weight:600;
     letter-spacing:-.005em;
     text-align:center;
@@ -188,9 +205,9 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
   /* Linkfire-style service chooser. Plain <a> rows on purpose:
      only a real tap makes iOS/Android hand off to the app. */
   .services{
-    /* sized to Linkfire's mobile card; same width kept on desktop */
-    width:min(92vw,360px);
-    margin-top:1.6rem;
+    /* fills the shared column, so it always reaches the page margins */
+    width:100%;
+    margin-top:clamp(.8rem,2.6svh,1.6rem);
     background:rgba(4,20,32,.55);
     border:1px solid rgba(238,242,241,.14);
     border-radius:14px;
@@ -201,28 +218,38 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
   .service{
     display:flex;
     align-items:center;
-    gap:.85rem;
-    padding:.95rem 1rem;
+    gap:clamp(.6rem,3vw,.85rem);
+    padding:clamp(.7rem,2.2svh,.95rem) clamp(.7rem,3vw,1rem);
     text-decoration:none;
     color:var(--paper);
     -webkit-tap-highlight-color:transparent;
   }
   .service+.service{border-top:1px solid rgba(238,242,241,.1)}
-  .service .logo{width:38px;height:38px;flex:none;display:block;border-radius:8px}
+  .service .logo{
+    width:clamp(30px,9vw,38px);
+    height:clamp(30px,9vw,38px);
+    flex:none;display:block;border-radius:8px;
+  }
   .service .name{
     font-family:var(--display);
     font-weight:600;
-    font-size:1.05rem;
+    font-size:clamp(.9rem,3.9vw,1.05rem);
     letter-spacing:-.005em;
     flex:1;
     text-align:left;
+    /* long service names shrink rather than shoving the button off-margin */
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
   }
   .service .go{
     font-family:var(--display);
     font-weight:600;
-    font-size:.85rem;
+    font-size:clamp(.75rem,3.2vw,.85rem);
     letter-spacing:.02em;
-    padding:.55rem 1.15rem;
+    flex:none;
+    padding:clamp(.45rem,1.5svh,.55rem) clamp(.8rem,3.6vw,1.15rem);
     background:rgba(238,242,241,.16);
     border-radius:8px;
     transition:background .15s,color .15s;
