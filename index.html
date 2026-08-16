@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- tints Safari's status bar and toolbar. Must stay identical to --edge
+     below, which the page fades to at top and bottom, or a seam appears. -->
+<meta name="theme-color" content="#0a2632">
 <title>DELETER — Pitchfork</title>
 <meta name="description" content="Listen to Pitchfork by Deleter.">
 
@@ -69,9 +72,11 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
     --paper:#eef2f1;
     --quiet:rgba(238,242,241,.55);
     --display:"IBM Plex Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+    /* keep in sync with the theme-color meta tag */
+    --edge:#0a2632;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;background:var(--edge)}
   body{
     min-height:100svh;
     color:var(--paper);
@@ -82,7 +87,7 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
     padding:2.4rem 1.5rem 2rem;
     position:relative;
     isolation:isolate;
-    background:#05283e;
+    background:var(--edge);
     -webkit-font-smoothing:antialiased;
   }
   /* backdrop derived from the sleeve itself */
@@ -100,6 +105,13 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
     inset:0;
     z-index:-1;
     background:
+      /* top and bottom settle to exactly --edge so Safari's status bar and
+         toolbar meet the page with no visible seam */
+      linear-gradient(180deg,
+        var(--edge) 0,
+        rgba(10,38,50,0) 120px,
+        rgba(10,38,50,0) calc(100% - 120px),
+        var(--edge) 100%),
       radial-gradient(90% 60% at 50% 42%, rgba(0,0,0,.12) 0%, rgba(2,20,34,.62) 100%),
       linear-gradient(180deg, rgba(3,26,42,.5) 0%, rgba(2,17,28,.72) 100%);
   }
