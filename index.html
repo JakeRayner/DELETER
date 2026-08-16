@@ -7,9 +7,11 @@
 <meta name="description" content="Listen to Pitchfork by Deleter.">
 
 <!-- ============================================================
-     UPLOAD ALL FOUR FILES TO GITHUB, SAME FOLDER:
+     UPLOAD ALL EIGHT FILES TO GITHUB, SAME FOLDER:
        index.html  +  pitchfork.jpg  +  bg.jpg
        +  ibm-plex-sans-600-latin.woff2   (title font, self-hosted)
+       +  icon-spotify.png  icon-apple.png
+          icon-amazon.png   icon-youtube.png   (official app icons)
 
      Pixel ID : 1723097195608746
 
@@ -193,7 +195,7 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
     -webkit-tap-highlight-color:transparent;
   }
   .service+.service{border-top:1px solid rgba(238,242,241,.1)}
-  .service .logo{width:26px;height:26px;flex:none;display:block}
+  .service .logo{width:26px;height:26px;flex:none;display:block;border-radius:6px}
   .service .name{
     font-family:var(--display);
     font-weight:600;
@@ -207,15 +209,14 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
     font-weight:600;
     font-size:.72rem;
     letter-spacing:.02em;
-    padding:.36rem .95rem;
-    border:1px solid rgba(238,242,241,.3);
-    border-radius:999px;
-    transition:background .15s,color .15s,border-color .15s;
+    padding:.42rem 1rem;
+    background:rgba(238,242,241,.16);
+    border-radius:5px;
+    transition:background .15s,color .15s;
   }
   .service:hover .go,.service:focus-visible .go{
     background:var(--paper);
     color:#07202f;
-    border-color:var(--paper);
   }
   .service:focus-visible{outline:2px solid var(--paper);outline-offset:-2px}
 </style>
@@ -248,22 +249,22 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
 
     <nav class="services" aria-label="Choose music service">
       <a class="service" href="https://open.spotify.com/track/46uOkpS2ImlvpJwQE9MRGg" aria-label="Play Pitchfork on Spotify">
-        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1ED760"/><path d="M10.8 15.4c6.2-1.9 13.3-1 18.2 2" stroke="#081018" stroke-width="3.1" fill="none" stroke-linecap="round"/><path d="M12 20.8c5.2-1.5 10.9-.8 15 1.7" stroke="#081018" stroke-width="2.7" fill="none" stroke-linecap="round"/><path d="M13.1 25.9c4.1-1.1 8.5-.5 11.7 1.4" stroke="#081018" stroke-width="2.3" fill="none" stroke-linecap="round"/></svg>
+        <img class="logo" src="icon-spotify.png" alt="" width="26" height="26">
         <span class="name">Spotify</span>
         <span class="go">Play</span>
       </a>
       <a class="service" href="https://music.apple.com/gb/album/pitchfork/6771432748?i=6771432750" aria-label="Play Pitchfork on Apple Music">
-        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="amg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FB5C74"/><stop offset="1" stop-color="#FA233B"/></linearGradient></defs><rect width="40" height="40" rx="9" fill="url(#amg)"/><g fill="#fff"><polygon points="15.9,11.2 29.2,8.4 29.2,11.4 15.9,14.2"/><rect x="15.9" y="12.4" width="1.7" height="15.4"/><rect x="27.5" y="9.6" width="1.7" height="15.6"/><ellipse cx="14" cy="27.7" rx="3.9" ry="2.9"/><ellipse cx="25.6" cy="25.1" rx="3.9" ry="2.9"/></g></svg>
+        <img class="logo" src="icon-apple.png" alt="" width="26" height="26">
         <span class="name">Apple Music</span>
         <span class="go">Play</span>
       </a>
       <a class="service" href="https://music.amazon.co.uk/albums/B0H2FL7BCP?trackAsin=B0H2FQQS33" aria-label="Play Pitchfork on Amazon Music">
-        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#232F3E"/><path d="M8.5 23.5c5.8 4.6 17 4.7 23-.4" stroke="#25D1DA" stroke-width="3" fill="none" stroke-linecap="round"/><polygon points="29.2,20.6 34.6,22.2 30.4,25.9" fill="#25D1DA"/></svg>
+        <img class="logo" src="icon-amazon.png" alt="" width="26" height="26">
         <span class="name">Amazon Music</span>
         <span class="go">Play</span>
       </a>
       <a class="service" href="https://music.youtube.com/watch?v=YiUJhKMNBVM" aria-label="Play Pitchfork on YouTube Music">
-        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#F00"/><circle cx="20" cy="20" r="10.6" stroke="#fff" stroke-width="2.2" fill="none"/><polygon points="17.2,15.6 27,20 17.2,24.4" fill="#fff"/></svg>
+        <img class="logo" src="icon-youtube.png" alt="" width="26" height="26">
         <span class="name">YouTube Music</span>
         <span class="go">Play</span>
       </a>
