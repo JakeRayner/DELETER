@@ -85,11 +85,8 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
     display:flex;
     flex-direction:column;
     align-items:center;
-    /* the wordmark and the stack centre together as one group, which keeps
-       the 24px between them exact. "safe" keeps the top reachable if the
-       content ever outgrows a very short viewport. */
-    justify-content:center;
-    justify-content:safe center;
+    /* wordmark stays pinned at the top; .stack centres in what's left */
+    justify-content:flex-start;
     padding:var(--pad);
     position:relative;
     isolation:isolate;
@@ -140,12 +137,15 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
   /* One column width shared by the artwork and the service card, so the
      card always runs out to the page margins on any screen. */
   .stack{
-    /* natural height — body does the centring. Were this flex:1 it would
-       swallow the leftover space and strand the group at the top. */
-    flex:none;
+    /* takes all the room under the pinned wordmark and centres inside it,
+       so the 24px below the logo is a minimum rather than a fixed gap.
+       "safe" keeps the top reachable if content outgrows a short screen. */
+    flex:1;
     display:flex;
     flex-direction:column;
     align-items:center;
+    justify-content:center;
+    justify-content:safe center;
     width:100%;
     max-width:380px;
   }
