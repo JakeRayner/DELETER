@@ -11,20 +11,20 @@
        index.html  +  pitchfork.jpg  +  bg.jpg
        +  ibm-plex-sans-600-latin.woff2   (title font, self-hosted)
 
-     Pixel ID   : 1723097195608746
-     Track link : https://open.spotify.com/track/46uOkpS2ImlvpJwQE9MRGg
+     Pixel ID : 1723097195608746
 
-     REDIRECT: desktop only. Phones get no auto-redirect — on iOS the
-     Spotify app only opens from a real tap on the artwork link, and a
-     script redirect firing first steals that tap and strands people in
-     the browser player. Desktop auto-redirects to the web player ~700ms
-     after the pixel fires.
-     To pause it for a design review, see the notes marked REDIRECT in
-     the <noscript> block and in the script at the bottom.
+     Service links (Linkfire-style chooser — every link is a plain <a>
+     because only a REAL TAP makes iOS/Android open the app; any
+     auto-redirect steals the tap and strands people in the browser,
+     so there is deliberately no redirect anywhere on this page):
+       Spotify       https://open.spotify.com/track/46uOkpS2ImlvpJwQE9MRGg
+       Apple Music   https://music.apple.com/gb/album/pitchfork/6771432748?i=6771432750
+       Amazon Music  https://music.amazon.co.uk/albums/B0H2FL7BCP?trackAsin=B0H2FQQS33
+       YouTube Music https://music.youtube.com/watch?v=YiUJhKMNBVM
 
-     Next single: copy this file, swap artwork, title and track link.
-     The track URL appears in THREE live places — the <noscript> refresh,
-     the <a class="sleeve"> href, and the DEST var. Update all three.
+     Next single: copy this file, swap artwork, title and the FIVE
+     hrefs — the <a class="sleeve"> (artwork play button, Spotify)
+     plus the four .service rows.
      ============================================================ -->
 
 <!-- Meta domain verification tag goes here after verifying in
@@ -51,7 +51,7 @@ fbq('track', 'ViewContent', {content_name: 'Pitchfork', content_category: 'singl
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
-/><meta http-equiv="refresh" content="1;url=https://open.spotify.com/track/46uOkpS2ImlvpJwQE9MRGg"></noscript>
+/></noscript>
 
 <style>
   /* IBM Plex Sans — same face Linkfire smart links use.
@@ -170,6 +170,54 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
     color:var(--quiet);
     text-shadow:0 1px 10px rgba(0,0,0,.4);
   }
+
+  /* Linkfire-style service chooser. Plain <a> rows on purpose:
+     only a real tap makes iOS/Android hand off to the app. */
+  .services{
+    width:min(84vw,330px);
+    margin-top:1.5rem;
+    background:rgba(4,20,32,.55);
+    border:1px solid rgba(238,242,241,.14);
+    border-radius:12px;
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    overflow:hidden;
+  }
+  .service{
+    display:flex;
+    align-items:center;
+    gap:.75rem;
+    padding:.72rem .85rem;
+    text-decoration:none;
+    color:var(--paper);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .service+.service{border-top:1px solid rgba(238,242,241,.1)}
+  .service .logo{width:26px;height:26px;flex:none;display:block}
+  .service .name{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:.88rem;
+    letter-spacing:-.005em;
+    flex:1;
+    text-align:left;
+  }
+  .service .go{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:.72rem;
+    letter-spacing:.02em;
+    padding:.36rem .95rem;
+    border:1px solid rgba(238,242,241,.3);
+    border-radius:999px;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .service:hover .go,.service:focus-visible .go{
+    background:var(--paper);
+    color:#07202f;
+    border-color:var(--paper);
+  }
+  .service:focus-visible{outline:2px solid var(--paper);outline-offset:-2px}
 </style>
 </head>
 <body>
@@ -197,23 +245,30 @@ src="https://www.facebook.com/tr?id=1723097195608746&ev=PageView&noscript=1"
     </a>
     <p class="title">Pitchfork</p>
     <p class="artist">Deleter</p>
+
+    <nav class="services" aria-label="Choose music service">
+      <a class="service" href="https://open.spotify.com/track/46uOkpS2ImlvpJwQE9MRGg" aria-label="Play Pitchfork on Spotify">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1ED760"/><path d="M10.8 15.4c6.2-1.9 13.3-1 18.2 2" stroke="#081018" stroke-width="3.1" fill="none" stroke-linecap="round"/><path d="M12 20.8c5.2-1.5 10.9-.8 15 1.7" stroke="#081018" stroke-width="2.7" fill="none" stroke-linecap="round"/><path d="M13.1 25.9c4.1-1.1 8.5-.5 11.7 1.4" stroke="#081018" stroke-width="2.3" fill="none" stroke-linecap="round"/></svg>
+        <span class="name">Spotify</span>
+        <span class="go">Play</span>
+      </a>
+      <a class="service" href="https://music.apple.com/gb/album/pitchfork/6771432748?i=6771432750" aria-label="Play Pitchfork on Apple Music">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="amg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FB5C74"/><stop offset="1" stop-color="#FA233B"/></linearGradient></defs><rect width="40" height="40" rx="9" fill="url(#amg)"/><g fill="#fff"><polygon points="15.9,11.2 29.2,8.4 29.2,11.4 15.9,14.2"/><rect x="15.9" y="12.4" width="1.7" height="15.4"/><rect x="27.5" y="9.6" width="1.7" height="15.6"/><ellipse cx="14" cy="27.7" rx="3.9" ry="2.9"/><ellipse cx="25.6" cy="25.1" rx="3.9" ry="2.9"/></g></svg>
+        <span class="name">Apple Music</span>
+        <span class="go">Play</span>
+      </a>
+      <a class="service" href="https://music.amazon.co.uk/albums/B0H2FL7BCP?trackAsin=B0H2FQQS33" aria-label="Play Pitchfork on Amazon Music">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#232F3E"/><path d="M8.5 23.5c5.8 4.6 17 4.7 23-.4" stroke="#25D1DA" stroke-width="3" fill="none" stroke-linecap="round"/><polygon points="29.2,20.6 34.6,22.2 30.4,25.9" fill="#25D1DA"/></svg>
+        <span class="name">Amazon Music</span>
+        <span class="go">Play</span>
+      </a>
+      <a class="service" href="https://music.youtube.com/watch?v=YiUJhKMNBVM" aria-label="Play Pitchfork on YouTube Music">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#F00"/><circle cx="20" cy="20" r="10.6" stroke="#fff" stroke-width="2.2" fill="none"/><polygon points="17.2,15.6 27,20 17.2,24.4" fill="#fff"/></svg>
+        <span class="name">YouTube Music</span>
+        <span class="go">Play</span>
+      </a>
+    </nav>
   </div>
 
-<script>
-  var WEB = 'https://open.spotify.com/track/46uOkpS2ImlvpJwQE9MRGg';
-
-  // Phones get NO auto-redirect. iOS only opens the Spotify app for a
-  // genuine tap on an open.spotify.com link — the artwork tap — and any
-  // script navigation that fires first steals that tap and strands the
-  // visitor in the browser player. Waiting for the tap IS the app path.
-  // Desktop has no app handoff to protect, so it keeps the auto-redirect
-  // to the web player. ~700ms lets the pixel fire and the sleeve paint.
-  // To pause for a design review, comment the setTimeout line out and
-  // re-comment the <meta http-equiv="refresh"> in the <noscript> above.
-  var MOBILE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  if (!MOBILE) {
-    setTimeout(function(){ window.location.replace(WEB); }, 700);
-  }
-</script>
 </body>
 </html>
